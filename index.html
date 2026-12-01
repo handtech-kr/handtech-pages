@@ -1,861 +1,260 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>HANDTECH | IoT · AI · Engineering</title>
-  <meta name="description" content="핸텍(HANDTECH) - IoT, AI, 자연과학·공학 융합 엔지니어링 전문 기술 기업"/>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>핸텍(HANDTECH) | 회로·펌웨어·기구·앱 제품 개발</title>
+  <meta name="description" content="핸텍은 PCB 회로, 펌웨어, 기구, 앱을 한 곳에서 개발하는 경기도 시흥의 제품 개발사입니다. 엣지 AI 하드웨어, XR 웨어러블, 차량 탑재 보드를 만듭니다.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="핸텍(HANDTECH) | 회로·펌웨어·기구·앱 제품 개발">
+  <meta property="og:description" content="아이디어를 실물로. PCB부터 케이스까지 한 곳에서 개발합니다.">
+  <meta property="og:url" content="https://handtech.co.kr/">
+  <meta property="og:image" content="https://handtech.co.kr/img/og.jpg">
+  <link rel="icon" type="image/png" href="img/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+KR:wght@300;400;500;700&family=JetBrains+Mono:wght@300;400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --bg:        #060A10;
-      --bg2:       #0B1220;
-      --bg3:       #0F1A2E;
-      --accent:    #00D4FF;
-      --accent2:   #00FF9C;
-      --accent3:   #FF6B35;
-      --text:      #E8F0FF;
-      --muted:     #6B8099;
-      --border:    rgba(0,212,255,0.15);
-      --glow:      rgba(0,212,255,0.25);
-    }
-
+    :root { --navy:#14294a; --blue:#1d5fb8; --blue-soft:#e8f0fb; --ink:#17202e; --muted:#55657a; --line:#dde3ec; --soft:#f4f6f9; --warn:#8a5300; --warn-bg:#fff2d6; --ok:#0d6b4a; --ok-bg:#e2f5ec; }
     *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; scroll-padding-top:76px; }
+    body { background:#fff; color:var(--ink); font-family:'IBM Plex Sans KR','Malgun Gothic',sans-serif; line-height:1.7; word-break:keep-all; overflow-wrap:anywhere; }
+    img { display:block; max-width:100%; }
+    a { color:var(--blue); }
+    :focus-visible { outline:3px solid var(--blue); outline-offset:3px; }
+    .wrap { max-width:1160px; margin:0 auto; padding:0 24px; }
+    header { position:sticky; top:0; z-index:10; background:#fff; border-bottom:1px solid var(--line); }
+    header .wrap { display:flex; align-items:center; justify-content:space-between; min-height:68px; flex-wrap:wrap; }
+    .brand { display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--navy); font-weight:700; font-size:1.2rem; }
+    .brand img { width:36px; height:36px; object-fit:contain; }
+    .brand span { font-weight:500; font-size:.85rem; letter-spacing:.14em; color:var(--muted); }
+    nav ul { display:flex; align-items:center; gap:30px; list-style:none; }
+    nav a { color:var(--ink); text-decoration:none; font-size:.95rem; font-weight:500; }
+    nav a:hover { color:var(--blue); }
+    nav li:last-child a { background:var(--navy); color:#fff; padding:9px 18px; border-radius:6px; }
+    .menu { display:none; background:#fff; border:1px solid var(--line); color:var(--navy); font:inherit; font-weight:500; padding:6px 14px; border-radius:6px; cursor:pointer; }
 
-    html { scroll-behavior: smooth; }
+    .hero { background:linear-gradient(180deg,var(--soft),#fff); padding:72px 0 56px; }
+    .hero .wrap { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:56px; align-items:center; }
+    .eyebrow { display:inline-block; color:var(--blue); background:var(--blue-soft); font-size:.85rem; font-weight:600; padding:4px 12px; border-radius:999px; margin-bottom:20px; }
+    h1 { font-size:clamp(2.1rem,4.4vw,3.3rem); line-height:1.25; font-weight:700; color:var(--navy); letter-spacing:-.02em; }
+    h1 em { font-style:normal; color:var(--blue); }
+    .lead { color:var(--muted); margin:22px 0 32px; font-size:1.1rem; max-width:30em; }
+    .btns { display:flex; gap:12px; flex-wrap:wrap; }
+    .btn { display:inline-block; text-decoration:none; padding:13px 26px; border:1px solid var(--navy); color:var(--navy); border-radius:6px; font-weight:600; }
+    .btn.fill { background:var(--navy); color:#fff; }
+    .btn:hover { background:var(--blue); border-color:var(--blue); color:#fff; }
+    figure.photo { border-radius:14px; overflow:hidden; background:var(--soft); border:1px solid var(--line); }
+    figure.photo img { width:100%; height:auto; }
+    .hero figure { box-shadow:0 24px 60px -28px rgba(20,41,74,.45); }
+    figcaption { padding:11px 16px; font-size:.85rem; color:var(--muted); background:#fff; }
 
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'Noto Sans KR', sans-serif;
-      font-weight: 300;
-      overflow-x: hidden;
+    .flow ol { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; list-style:none; padding-bottom:72px; counter-reset:step; }
+    .flow li { counter-increment:step; border-top:3px solid var(--navy); padding-top:16px; }
+    .flow b { display:block; color:var(--navy); font-size:1.1rem; }
+    .flow b::before { content:counter(step,decimal-leading-zero); color:var(--blue); font-size:.8rem; margin-right:10px; }
+    .flow p { color:var(--muted); font-size:.92rem; margin-top:4px; }
+
+    section { padding:88px 0; }
+    section.alt { background:var(--soft); }
+    #cases { border-top:1px solid var(--line); }
+    h2 { font-size:clamp(1.75rem,3.6vw,2.3rem); font-weight:700; color:var(--navy); letter-spacing:-.02em; line-height:1.3; }
+    .sub { color:var(--muted); margin:8px 0 40px; }
+
+    .case { display:grid; grid-template-columns:minmax(0,7fr) minmax(0,5fr); background:#fff; border:1px solid var(--line); border-radius:16px; overflow:hidden; margin-top:28px; }
+    .media { display:grid; gap:2px; background:var(--soft); }
+    .media img { width:100%; height:100%; min-height:0; object-fit:cover; }
+    .media > img { aspect-ratio:4/3; }
+    .media.two > img { aspect-ratio:16/9; }
+    .case > .info { padding:40px; align-self:center; }
+    .case:nth-of-type(even) .media { order:2; }
+    .case.text { grid-template-columns:minmax(0,1fr); }
+    h3 { font-size:1.5rem; font-weight:700; color:var(--navy); margin:6px 0 12px; line-height:1.35; }
+    .info p { color:var(--muted); }
+    .year { color:var(--blue); font-size:.82rem; font-weight:600; letter-spacing:.04em; }
+    dl { margin-top:24px; border-top:1px solid var(--line); font-size:.94rem; }
+    dl div { display:grid; grid-template-columns:4.5em minmax(0,1fr); gap:12px; padding:10px 0; border-bottom:1px solid var(--line); }
+    dt { color:var(--navy); font-weight:600; }
+    dd { color:var(--muted); }
+    .badge { display:inline-block; font-size:.75rem; font-weight:600; padding:2px 9px; border-radius:999px; vertical-align:middle; background:var(--ok-bg); color:var(--ok); }
+
+    .group { font-size:1.05rem; margin:44px 0 16px; padding-left:12px; border-left:4px solid var(--blue); }
+    .sub + .group { margin-top:0; }
+    .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; }
+    .grid.two { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .card { background:#fff; border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+    .card > img { width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; border-bottom:1px solid var(--line); }
+    .card > img.fit { object-fit:contain; background:#fff; padding:10px; }
+    .card > img.tall { object-fit:contain; background:var(--blue-soft); padding:16px; }
+    .card > img.dark { object-fit:contain; background:#1e1e2e; }
+    .card div { padding:18px 20px 22px; }
+    .card h3 { font-size:1.1rem; margin:4px 0 6px; }
+    .card p { color:var(--muted); font-size:.92rem; }
+
+    .rows { list-style:none; margin-top:22px; background:#fff; border:1px solid var(--line); border-radius:12px; }
+    .rows li { display:grid; grid-template-columns:8.5em minmax(0,1fr) minmax(0,1.6fr); gap:16px; padding:18px 22px; border-top:1px solid var(--line); align-items:baseline; }
+    .rows li:first-child { border-top:0; }
+    .rows b { color:var(--navy); }
+    .rows p { color:var(--muted); font-size:.92rem; }
+
+    #contact { background:var(--navy); color:#fff; }
+    #contact h2 { color:#fff; }
+    #contact .sub { color:#c3d1e6; margin-bottom:28px; }
+    #contact .btn { background:#fff; color:var(--navy); border-color:#fff; }
+    #contact .btn:hover { background:var(--blue-soft); }
+    .contact { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:56px; }
+    address { font-style:normal; }
+    address a { display:block; padding:16px 0; border-bottom:1px solid rgba(255,255,255,.2); color:#fff; text-decoration:none; }
+    address a:hover { text-decoration:underline; }
+    #contact :focus-visible { outline-color:#fff; }
+    footer { background:var(--navy); border-top:1px solid rgba(255,255,255,.15); padding:26px 0; color:#a9bad3; font-size:.84rem; }
+
+    @media (max-width:900px) {
+      .grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .case { grid-template-columns:minmax(0,1fr); }
+      .case:nth-of-type(even) .media { order:0; }
+      .case > .info { padding:28px 22px; }
     }
-
-    /* ── CANVAS GRID ── */
-    body::before {
-      content:'';
-      position: fixed;
-      inset: 0;
-      background-image:
-        linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
-      background-size: 60px 60px;
-      pointer-events: none;
-      z-index: 0;
+    @media (max-width:760px) {
+      .hero { padding:40px 0 36px; }
+      .hero .wrap, .contact { grid-template-columns:minmax(0,1fr); gap:32px; }
+      .flow ol { grid-template-columns:repeat(2,minmax(0,1fr)); padding-bottom:52px; }
+      .grid, .grid.two { grid-template-columns:minmax(0,1fr); }
+      .rows li { grid-template-columns:minmax(0,1fr); gap:4px; }
+      section { padding:60px 0; }
+      .js .menu { display:block; }
+      nav { width:100%; }
+      .js nav { display:none; }
+      .js nav.open { display:block; }
+      nav ul { flex-direction:column; align-items:stretch; gap:0; padding-bottom:12px; }
+      nav a { display:block; padding:12px 0; border-top:1px solid var(--line); }
+      nav li:last-child a { text-align:center; margin-top:4px; }
     }
-
-    /* ── NAV ── */
-    nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 100;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 1.2rem 4rem;
-      background: rgba(6,10,16,0.85);
-      backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav-logo {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 1.8rem;
-      letter-spacing: 0.12em;
-      color: var(--accent);
-      text-decoration: none;
-    }
-
-    .nav-logo span { color: var(--text); }
-
-    .nav-links {
-      display: flex;
-      gap: 2.5rem;
-      list-style: none;
-    }
-
-    .nav-links a {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--muted);
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-
-    .nav-links a:hover { color: var(--accent); }
-
-    /* ── HERO ── */
-    #hero {
-      position: relative;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 8rem 2rem 4rem;
-      overflow: hidden;
-    }
-
-    .hero-glow {
-      position: absolute;
-      width: 700px; height: 700px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(0,212,255,0.07) 0%, transparent 70%);
-      top: 50%; left: 50%;
-      transform: translate(-50%, -50%);
-      pointer-events: none;
-    }
-
-    .hero-badge {
-      display: inline-block;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
-      letter-spacing: 0.25em;
-      color: var(--accent);
-      border: 1px solid var(--border);
-      padding: 0.4rem 1.2rem;
-      border-radius: 2px;
-      margin-bottom: 2rem;
-      animation: fadeUp 0.8s ease both;
-    }
-
-    .hero-catchphrase {
-      font-family: 'Noto Sans KR', sans-serif;
-      font-weight: 300;
-      font-size: clamp(1.4rem, 4vw, 2.2rem);
-      letter-spacing: 0.45em;
-      color: var(--accent2);
-      margin-bottom: 1.2rem;
-      animation: fadeUp 0.8s 0.05s ease both;
-    }
-
-    .hero-title {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: clamp(2.8rem, 8vw, 7rem);
-      letter-spacing: 0.08em;
-      line-height: 0.9;
-      color: var(--text);
-      white-space: nowrap;
-      animation: fadeUp 0.8s 0.1s ease both;
-    }
-
-    .hero-title .ht {
-      color: var(--accent);
-      text-shadow: 0 0 40px var(--glow);
-    }
-
-    .hero-sub {
-      margin-top: 1.5rem;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: clamp(0.75rem, 2vw, 1rem);
-      letter-spacing: 0.2em;
-      color: var(--muted);
-      animation: fadeUp 0.8s 0.2s ease both;
-    }
-
-    .hero-desc {
-      margin-top: 1.8rem;
-      max-width: 560px;
-      margin-left: auto;
-      margin-right: auto;
-      font-size: 1rem;
-      line-height: 1.8;
-      color: rgba(232,240,255,0.7);
-      animation: fadeUp 0.8s 0.3s ease both;
-    }
-
-    .hero-cta {
-      margin-top: 3rem;
-      display: flex;
-      gap: 1rem;
-      justify-content: center;
-      flex-wrap: wrap;
-      animation: fadeUp 0.8s 0.4s ease both;
-    }
-
-    .btn-primary {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      text-decoration: none;
-      color: var(--bg);
-      background: var(--accent);
-      padding: 0.9rem 2.2rem;
-      border-radius: 2px;
-      transition: all 0.2s;
-      box-shadow: 0 0 24px rgba(0,212,255,0.3);
-    }
-
-    .btn-primary:hover {
-      background: #33DDFF;
-      box-shadow: 0 0 40px rgba(0,212,255,0.5);
-      transform: translateY(-2px);
-    }
-
-    .btn-outline {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      text-decoration: none;
-      color: var(--accent);
-      border: 1px solid var(--border);
-      padding: 0.9rem 2.2rem;
-      border-radius: 2px;
-      transition: all 0.2s;
-    }
-
-    .btn-outline:hover {
-      border-color: var(--accent);
-      background: rgba(0,212,255,0.06);
-      transform: translateY(-2px);
-    }
-
-    /* ── STATS ── */
-    .stats-bar {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      justify-content: center;
-      gap: 0;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      background: var(--bg2);
-      overflow: hidden;
-    }
-
-    .stat-item {
-      flex: 1;
-      max-width: 220px;
-      padding: 2rem 1rem;
-      text-align: center;
-      border-right: 1px solid var(--border);
-      transition: background 0.2s;
-    }
-
-    .stat-item:last-child { border-right: none; }
-    .stat-item:hover { background: rgba(0,212,255,0.04); }
-
-    .stat-num {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 2.8rem;
-      color: var(--accent);
-      line-height: 1;
-      letter-spacing: 0.05em;
-    }
-
-    .stat-label {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.65rem;
-      letter-spacing: 0.2em;
-      color: var(--muted);
-      margin-top: 0.4rem;
-      text-transform: uppercase;
-    }
-
-    /* ── SECTIONS ── */
-    section {
-      position: relative;
-      z-index: 1;
-      padding: 6rem 2rem;
-    }
-
-    .container {
-      max-width: 1100px;
-      margin: 0 auto;
-    }
-
-    .section-label {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.68rem;
-      letter-spacing: 0.3em;
-      color: var(--accent);
-      text-transform: uppercase;
-      margin-bottom: 0.8rem;
-    }
-
-    .section-title {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: clamp(2.5rem, 6vw, 4.5rem);
-      letter-spacing: 0.06em;
-      line-height: 1;
-      color: var(--text);
-      margin-bottom: 1rem;
-    }
-
-    .section-desc {
-      color: var(--muted);
-      font-size: 0.95rem;
-      line-height: 1.8;
-      max-width: 600px;
-      margin-bottom: 3.5rem;
-    }
-
-    /* ── CAPABILITIES ── */
-    #capabilities { background: var(--bg2); }
-
-    .cap-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 1px;
-      background: var(--border);
-      border: 1px solid var(--border);
-    }
-
-    .cap-card {
-      background: var(--bg2);
-      padding: 2.5rem;
-      transition: background 0.25s;
-      cursor: default;
-    }
-
-    .cap-card:hover { background: var(--bg3); }
-
-    .cap-icon {
-      font-size: 2rem;
-      margin-bottom: 1.2rem;
-    }
-
-    .cap-name {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 1.5rem;
-      letter-spacing: 0.08em;
-      color: var(--accent);
-      margin-bottom: 0.8rem;
-    }
-
-    .cap-desc {
-      font-size: 0.88rem;
-      line-height: 1.75;
-      color: var(--muted);
-    }
-
-    .cap-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-      margin-top: 1.2rem;
-    }
-
-    .tag {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.62rem;
-      letter-spacing: 0.1em;
-      color: var(--accent2);
-      border: 1px solid rgba(0,255,156,0.2);
-      padding: 0.2rem 0.6rem;
-      border-radius: 2px;
-    }
-
-    /* ── TECH STACK ── */
-    #techstack { background: var(--bg); }
-
-    .tech-groups {
-      display: flex;
-      flex-direction: column;
-      gap: 2rem;
-    }
-
-    .tech-group-label {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.68rem;
-      letter-spacing: 0.25em;
-      color: var(--muted);
-      text-transform: uppercase;
-      margin-bottom: 0.8rem;
-    }
-
-    .tech-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-    }
-
-    .tech-pill {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem;
-      color: var(--text);
-      background: var(--bg3);
-      border: 1px solid var(--border);
-      padding: 0.45rem 1rem;
-      border-radius: 2px;
-      transition: all 0.2s;
-    }
-
-    .tech-pill:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-      background: rgba(0,212,255,0.05);
-    }
-
-    /* ── PORTFOLIO PREVIEW ── */
-    #portfolio { background: var(--bg2); }
-
-    .proj-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 1px;
-      background: var(--border);
-      border: 1px solid var(--border);
-    }
-
-    .proj-card {
-      background: var(--bg2);
-      padding: 2rem 2.5rem;
-      transition: background 0.2s;
-    }
-
-    .proj-card:hover { background: var(--bg3); }
-
-    .proj-num {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.65rem;
-      letter-spacing: 0.2em;
-      color: var(--accent3);
-      margin-bottom: 0.8rem;
-    }
-
-    .proj-title {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 1.4rem;
-      letter-spacing: 0.08em;
-      color: var(--text);
-      margin-bottom: 0.6rem;
-    }
-
-    .proj-result {
-      font-size: 0.85rem;
-      color: var(--accent2);
-      margin-bottom: 0.6rem;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
-    }
-
-    .proj-desc {
-      font-size: 0.87rem;
-      line-height: 1.7;
-      color: var(--muted);
-    }
-
-    /* ── CONTACT ── */
-    #contact { background: var(--bg); }
-
-    .contact-box {
-      border: 1px solid var(--border);
-      background: var(--bg2);
-      padding: 4rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 3rem;
-      flex-wrap: wrap;
-    }
-
-    .contact-left .contact-title {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 3rem;
-      letter-spacing: 0.08em;
-      color: var(--text);
-      line-height: 1;
-      margin-bottom: 0.8rem;
-    }
-
-    .contact-left .contact-sub {
-      font-size: 0.9rem;
-      color: var(--muted);
-      line-height: 1.7;
-    }
-
-    .contact-right {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-
-    .contact-link {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
-      letter-spacing: 0.1em;
-      color: var(--accent);
-      text-decoration: none;
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      transition: color 0.2s;
-    }
-
-    .contact-link:hover { color: #33DDFF; }
-
-    /* ── FOOTER ── */
-    footer {
-      position: relative;
-      z-index: 1;
-      background: var(--bg);
-      border-top: 1px solid var(--border);
-      padding: 2rem 4rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-
-    .footer-logo {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 1.4rem;
-      letter-spacing: 0.15em;
-      color: var(--muted);
-    }
-
-    .footer-copy {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.65rem;
-      letter-spacing: 0.1em;
-      color: var(--muted);
-    }
-
-    /* ── ANIMATIONS ── */
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(24px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    /* 스크립트가 정상 실행된 경우(.reveal-ready)에만 숨긴다 */
-    .reveal-ready .reveal {
-      opacity: 0;
-      transform: translateY(30px);
-      transition: opacity 0.7s ease, transform 0.7s ease;
-    }
-
-    .reveal-ready .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* ── RESPONSIVE ── */
-    @media (max-width: 768px) {
-      nav { padding: 1rem 1.5rem; }
-      .nav-links { display: none; }
-      .contact-box { padding: 2.5rem; }
-      footer { padding: 1.5rem; }
-      .stats-bar { flex-wrap: wrap; }
-      .stat-item { min-width: 50%; border-right: 1px solid var(--border); }
-    }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
   </style>
 </head>
 <body>
+<script>document.documentElement.classList.add('js');</script>
 
-<!-- NAV -->
-<nav>
-  <a class="nav-logo" href="#hero"><span>핸텍</span>(HANDTECH)</a>
-  <ul class="nav-links">
-    <li><a href="#capabilities">Capabilities</a></li>
-    <li><a href="#techstack">Tech Stack</a></li>
-    <li><a href="#portfolio">Portfolio</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-</nav>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="img/logo.png" alt="">핸텍 <span>HANDTECH</span></a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav">메뉴</button>
+    <nav id="nav" aria-label="주 메뉴">
+      <ul>
+        <li><a href="#cases">대표 사례</a></li>
+        <li><a href="#projects">프로젝트</a></li>
+        <li><a href="#software">소프트웨어</a></li>
+        <li><a href="#contact">문의</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
 
-<!-- HERO -->
-<section id="hero">
-  <div class="hero-glow"></div>
-  <div>
-    <div class="hero-badge">EST. SOUTH KOREA · HW · FW · APP · MECHANICAL</div>
-    <div class="hero-catchphrase">상상공작소</div>
-    <h1 class="hero-title"><span class="ht">핸텍</span><span> (HANDTECH)</span></h1>
-    <p class="hero-sub">Hardware &nbsp;·&nbsp; Firmware &nbsp;·&nbsp; App &nbsp;·&nbsp; Mechanical Design</p>
-    <p class="hero-desc">
-      하드웨어 설계부터 펌웨어, 앱, 기구 설계까지<br>
-      제품 개발의 전 과정을 한 곳에서.<br>
-      <span style="color:var(--muted); font-size:0.9em;">Full-cycle product engineering — from PCB to enclosure.</span>
-    </p>
-    <div class="hero-cta">
-      <a class="btn-primary" href="#portfolio">포트폴리오 보기</a>
-      <a class="btn-outline" href="#contact">프로젝트 문의</a>
+<main id="top">
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">상상공작소 · 제품 개발 엔지니어링</p>
+      <h1>회로부터 케이스까지,<br><em>작동하는 제품</em>을<br>만듭니다</h1>
+      <p class="lead">PCB 회로, 펌웨어, 기구, 앱을 한 곳에서 개발합니다. 나누어 맡길 필요 없이 설계부터 실물 확인까지 이어집니다.</p>
+      <div class="btns">
+        <a class="btn fill" href="#contact">프로젝트 문의</a>
+        <a class="btn" href="#cases">대표 사례 보기</a>
+      </div>
     </div>
-  </div>
-</section>
-
-<!-- STATS -->
-<div class="stats-bar">
-  <div class="stat-item">
-    <div class="stat-num">10+</div>
-    <div class="stat-label">Years of Experience</div>
-  </div>
-  <div class="stat-item">
-    <div class="stat-num">50+</div>
-    <div class="stat-label">Projects</div>
-  </div>
-  <div class="stat-item">
-    <div class="stat-num">HW·FW</div>
-    <div class="stat-label">PCB & Firmware Dev</div>
-  </div>
-  <div class="stat-item" style="border-color:rgba(0,255,156,0.3); background:rgba(0,255,156,0.04);">
-    <div class="stat-num" style="color:var(--accent2);">AI</div>
-    <div class="stat-label" style="color:var(--accent2);">Industry Specialist</div>
+    <figure class="photo"><img src="img/03_glove_a.webp" width="1200" height="739" alt="XR 햅틱 글로브를 착용하고 엄지를 세운 손"><figcaption>자체 설계·제작한 XR 햅틱 글로브</figcaption></figure>
   </div>
 </div>
 
-<!-- CAPABILITIES -->
-<section id="capabilities">
-  <div class="container">
-    <div class="section-label reveal">// Core Capabilities</div>
-    <h2 class="section-title reveal">핵심 역량</h2>
-    <p class="section-desc reveal">산업 현장 AI를 선두로 — PCB·펌웨어·기구 설계까지 제품 개발의 전 과정을 수행합니다.</p>
-    <div class="cap-grid reveal">
-      <div class="cap-card" style="border-left: 3px solid var(--accent2); background: linear-gradient(135deg, rgba(0,255,156,0.06) 0%, var(--bg2) 60%);">
-        <div class="cap-icon">🤖</div>
-        <div class="cap-name" style="color:var(--accent2);">AI System <span style="font-family:'JetBrains Mono',monospace; font-size:0.55rem; color:var(--accent2); border:1px solid rgba(0,255,156,0.4); padding:0.15rem 0.5rem; border-radius:2px; vertical-align:middle; letter-spacing:0.15em;">MAIN</span></div>
-        <p class="cap-desc">제조·모빌리티·물류 등 산업 현장 특화 AI 시스템 설계 및 구축. 하드웨어 기반 위에 엣지 AI를 얹는 end-to-end 솔루션 제공.</p>
-        <div class="cap-tags">
-          <span class="tag" style="border-color:rgba(0,255,156,0.4); color:var(--accent2);">Edge AI</span>
-          <span class="tag" style="border-color:rgba(0,255,156,0.4); color:var(--accent2);">Vision AI</span>
-          <span class="tag" style="border-color:rgba(0,255,156,0.4); color:var(--accent2);">산업 현장 특화</span>
-          <span class="tag" style="border-color:rgba(0,255,156,0.4); color:var(--accent2);">HW+AI 융합</span>
-        </div>
-      </div>
-      <div class="cap-card">
-        <div class="cap-icon">⚙️</div>
-        <div class="cap-name">PCB / HW Design</div>
-        <p class="cap-desc">전원 회로, 모터 드라이버, 인터페이스 보드, 충전 회로, 오디오 앰프 등 다양한 용도의 PCB 설계 및 양산 지원.</p>
-        <div class="cap-tags">
-          <span class="tag">PCB Design</span>
-          <span class="tag">Altium</span>
-          <span class="tag">KiCad</span>
-          <span class="tag">Gerber</span>
-        </div>
-      </div>
-      <div class="cap-card">
-        <div class="cap-icon">🔧</div>
-        <div class="cap-name">Firmware Dev</div>
-        <p class="cap-desc">MCU 기반 펌웨어 개발. UWB·BLE 무선통신, 센서 인터페이스, 모터 제어 등 다양한 임베디드 시스템 구현.</p>
-        <div class="cap-tags">
-          <span class="tag">C / C++</span>
-          <span class="tag">PIC</span>
-          <span class="tag">STM32</span>
-          <span class="tag">UWB / BLE</span>
-        </div>
-      </div>
-      <div class="cap-card">
-        <div class="cap-icon">📐</div>
-        <div class="cap-name">Mechanical Design</div>
-        <p class="cap-desc">3D CAD 기반 기구 설계 및 외장 개발. 3D 프린팅 출력, CNC 가공, 구동부 설계 및 조립 검증까지 수행.</p>
-        <div class="cap-tags">
-          <span class="tag">Fusion 360</span>
-          <span class="tag">FreeCad</span>
-          <span class="tag">DXF / DWG</span>
-          <span class="tag">3D Printing</span>
-        </div>
-      </div>
-      <div class="cap-card">
-        <div class="cap-icon">📱</div>
-        <div class="cap-name">App / SW Dev</div>
-        <p class="cap-desc">Android 앱(Flutter / Android Studio) 및 IoT 원격 모니터링 SW 개발. AI 번역 앱 등 자체 앱 Google Play 배포 경험.</p>
-        <div class="cap-tags">
-          <span class="tag">Flutter</span>
-          <span class="tag">Android</span>
-          <span class="tag">Google Play</span>
-          <span class="tag">IoT SW</span>
-        </div>
-      </div>
-      <div class="cap-card">
-        <div class="cap-icon">🥽</div>
-        <div class="cap-name">XR / Wearable</div>
-        <p class="cap-desc">XR 글로브, UWB 위치추적(iSafety), 홀로렌즈 클립, 엑소스켈레톤 등 웨어러블 및 XR 디바이스 개발 전문.</p>
-        <div class="cap-tags">
-          <span class="tag">XR Glove</span>
-          <span class="tag">UWB</span>
-          <span class="tag">HoloLens</span>
-          <span class="tag">Exoskeleton</span>
-        </div>
-      </div>
-    </div>
+<div class="flow">
+  <ol class="wrap">
+    <li><b>회로 · PCB</b><p>전원, 충전, 모터 구동, 인터페이스, 오디오 보드</p></li>
+    <li><b>펌웨어</b><p>MCU, 센서, UWB·BLE 무선, 모터 제어</p></li>
+    <li><b>기구</b><p>3D CAD, 3D 프린팅, CNC 가공, 조립 검증</p></li>
+    <li><b>앱 · SW</b><p>Android 앱, PC 프로그램, 모니터링 SW</p></li>
+  </ol>
+</div>
+
+<section id="cases">
+  <div class="wrap">
+    <h2>대표 사례</h2>
+    <p class="sub">설계에서 실물 확인까지 이어진 프로젝트입니다.</p>
+    <article class="case">
+      <div class="media"><img src="img/01_ai_board.webp" width="1200" height="900" loading="lazy" alt="냉각 팬이 장착된 AI 메인보드에 전원과 케이블을 연결한 모습"></div>
+      <div class="info"><p class="year">2025 – 2026</p><h3>엣지 AI 메인보드 <span class="badge">개발 중</span></h3><p>NVIDIA Jetson Orin NX 모듈을 탑재하는 전용 메인보드를 설계하고, 실물 보드에서 부팅을 확인하며 개발하고 있습니다.</p><dl><div><dt>담당</dt><dd>회로·PCB 설계, 보드 구동 확인</dd></div><div><dt>기술</dt><dd>Jetson Orin NX, Linux, M.2 저장장치</dd></div></dl></div>
+    </article>
+    <article class="case">
+      <div class="media"><img src="img/04_glove_b.webp" width="1200" height="701" loading="lazy" alt="XR 햅틱 글로브 착용 측면"></div>
+      <div class="info"><p class="year">2020 – 2023</p><h3>XR 햅틱 글로브</h3><p>XR 환경에서 손의 움직임과 촉각 피드백을 다루는 착용형 장치입니다. 다섯 차례의 설계 버전을 거쳤습니다.</p><dl><div><dt>담당</dt><dd>기구 설계, 3D 출력, PCB, 펌웨어</dd></div><div><dt>구성</dt><dd>Flex Sensor, Force Control, 배터리 팩</dd></div></dl></div>
+    </article>
+    <article class="case text">
+      <div class="info"><p class="year">2019 – 2025</p><h3>차량 탑재 전자 보드</h3><p>버스에 탑재하는 인터페이스 박스, 오디오 앰프, 배터리 충전기, 전력 보호 보드를 설계하고 납품했습니다.</p><dl><div><dt>담당</dt><dd>회로·PCB 설계, 케이스, 제작 지원</dd></div><div><dt>대상</dt><dd>인터페이스, 오디오, 전원, 충전</dd></div></dl></div>
+    </article>
   </div>
 </section>
 
-<!-- TECH STACK -->
-<section id="techstack">
-  <div class="container">
-    <div class="section-label reveal">// Technology</div>
-    <h2 class="section-title reveal">기술 스택</h2>
-    <p class="section-desc reveal">현장 검증된 기술로 최적의 솔루션을 구현합니다.</p>
-    <div class="tech-groups reveal">
-      <div>
-        <div class="tech-group-label">PCB / Hardware</div>
-        <div class="tech-row">
-          <span class="tech-pill">Altium Designer</span>
-          <span class="tech-pill">KiCad</span>
-          <span class="tech-pill">Gerber</span>
-          <span class="tech-pill">전원 회로</span>
-          <span class="tech-pill">모터 드라이버</span>
-          <span class="tech-pill">오디오 앰프</span>
-          <span class="tech-pill">충전 회로 (LTC7891 등)</span>
-        </div>
-      </div>
-      <div>
-        <div class="tech-group-label">Firmware / Embedded</div>
-        <div class="tech-row">
-          <span class="tech-pill">C / C++</span>
-          <span class="tech-pill">PIC MCU</span>
-          <span class="tech-pill">STM32</span>
-          <span class="tech-pill">nRF5 SDK</span>
-          <span class="tech-pill">UWB (DWM1001C)</span>
-          <span class="tech-pill">BLE</span>
-          <span class="tech-pill">Raspberry Pi</span>
-          <span class="tech-pill">Jetson TX2</span>
-        </div>
-      </div>
-      <div>
-        <div class="tech-group-label">Mechanical / CAD</div>
-        <div class="tech-row">
-          <span class="tech-pill">Fusion 360</span>
-          <span class="tech-pill">FreeCad</span>
-          <span class="tech-pill">AutoCAD (DXF/DWG)</span>
-          <span class="tech-pill">3D Printing</span>
-          <span class="tech-pill">CNC Milling</span>
-          <span class="tech-pill">SolidWorks</span>
-        </div>
-      </div>
-      <div>
-        <div class="tech-group-label">App / Software</div>
-        <div class="tech-row">
-          <span class="tech-pill">Flutter</span>
-          <span class="tech-pill">Android Studio</span>
-          <span class="tech-pill">Google Play</span>
-          <span class="tech-pill">Python</span>
-          <span class="tech-pill">IoT Monitoring SW</span>
-          <span class="tech-pill">Linux</span>
-        </div>
-      </div>
-      <div>
-        <div class="tech-group-label">Platform / SBC</div>
-        <div class="tech-row">
-          <span class="tech-pill">LattePanda 3 Delta</span>
-          <span class="tech-pill">Raspberry Pi 4B / CM4</span>
-          <span class="tech-pill">Jetson TX2</span>
-          <span class="tech-pill">RK3399PRO</span>
-          <span class="tech-pill">NanoPi NEO Air</span>
-        </div>
-      </div>
+<section id="projects" class="alt">
+  <div class="wrap">
+    <h2>프로젝트</h2>
+    <p class="sub">기밀 보호를 위해 개요만 공개합니다.</p>
+    <h3 class="group">웨어러블 · XR</h3>
+    <div class="grid two">
+      <article class="card"><img src="img/06_holo_clip.webp" width="1024" height="790" loading="lazy" alt="검은색 홀로렌즈 고정 클립 두 개"><div><span class="year">2021 – 2023</span><h3>홀로렌즈 안전모 클립</h3><p>안전모에 HoloLens를 고정하는 부품의 설계와 시제품.</p></div></article>
+      <article class="card"><img src="img/07_holo_wear.webp" width="736" height="886" loading="lazy" alt="안전모와 HoloLens를 착용한 마네킹"><div><span class="year">2021 – 2023</span><h3>홀로렌즈 착용 검증</h3><p>안전모 착용 상태의 장착 확인.</p></div></article>
     </div>
+    <ul class="rows">
+      <li><span class="year">2018</span><b>8방향 입체음향 마이크</b><p>귀 모형과 다채널 마이크를 결합한 시제품</p></li>
+    </ul>
+    <h3 class="group">산업 장비 · 계측</h3>
+    <ul class="rows">
+      <li><span class="year">2023 – 2024</span><b>VR 도장 훈련 장치</b><p>스프레이건에 위치 추적기를 장착하는 기구 설계</p></li>
+      <li><span class="year">2021 – 2022</span><b>센서정보 수집장치</b><p>음향·진동 센서 신호를 수집하는 장치의 구성 설계</p></li>
+      <li><span class="year">2022 – 2023</span><b>고장진단 마이크</b><p>설비 진단용 마이크의 기구 설계</p></li>
+      <li><span class="year">2021 – 2024</span><b>UWB 실내 위치추적 시스템</b><p>DWM1001C·QN9090 기반 태그와 AP의 PCB, 펌웨어, 케이스 개발</p></li>
+      <li><span class="year">2015 – 2018</span><b>5축 CNC 머시닝센터</b><p>기계·전장 설계, ATC와 로타리테이블 도면, BOM 납품</p></li>
+    </ul>
   </div>
 </section>
 
-<!-- PORTFOLIO -->
-<section id="portfolio">
-  <div class="container">
-    <div class="section-label reveal">// Portfolio</div>
-    <h2 class="section-title reveal">주요 프로젝트</h2>
-    <p class="section-desc reveal">기밀 보호를 위해 프로젝트 개요 및 성과만 공개합니다.</p>
-    <div class="proj-grid reveal">
-      <div class="proj-card">
-        <div class="proj-num">PROJECT · HW-001 · 2019~2025</div>
-        <div class="proj-title">버스 탑재 IoT 시스템 PCB 개발</div>
-        <div class="proj-result">✦ IFBOX·앰프·충전기 등 10종 이상 양산</div>
-        <p class="proj-desc">버스 차량용 인터페이스 박스, 오디오 앰프(HAMP 시리즈), 배터리 충전기, 전력 보호 PCB 등 다수 차량 탑재 보드 설계 및 납품. (협력: 한국플랫폼서비스)</p>
-      </div>
-      <div class="proj-card">
-        <div class="proj-num">PROJECT · XR-001 · 2020~2023</div>
-        <div class="proj-title">XR 햅틱 글로브</div>
-        <div class="proj-result">✦ 5차례 버전 반복 개발 및 납품</div>
-        <p class="proj-desc">XR 환경용 햅틱 글로브 개발. Flex Sensor·Force Control·촉각 피드백·배터리 팩 포함. 3D 출력, PCB, 펌웨어 일괄 개발. (협력: (주)메타뷰)</p>
-      </div>
-      <div class="proj-card">
-        <div class="proj-num">PROJECT · IOT-001 · 2021~2024</div>
-        <div class="proj-title">UWB 실내 위치추적 시스템 (iSafety)</div>
-        <div class="proj-result">✦ Tag·AP 전 하드웨어 자체 개발</div>
-        <p class="proj-desc">DWM1001C·QN9090 기반 UWB 태그 및 AP 설계. 단채널·이중채널 태그, 충전 내장 태그 포함. PCB·펌웨어·케이스 일괄 개발. (협력: (주)메타뷰)</p>
-      </div>
-      <div class="proj-card">
-        <div class="proj-num">PROJECT · CNC-001 · 2015~2018</div>
-        <div class="proj-title">5축 CNC 머시닝센터 — KD-H53AT</div>
-        <div class="proj-result">✦ 기계·전장 설계 완납</div>
-        <p class="proj-desc">5축 CNC 머시닝센터 기계 설계 및 전장 설계 전담. ATC, 로타리테이블, 스핀들 하우징, 자바라 등 주요 구성요소 포함. 2D/3D 도면·BOM 일괄 납품.</p>
-      </div>
-      <div class="proj-card">
-        <div class="proj-num">PROJECT · MOB-001 · 2022~2025</div>
-        <div class="proj-title">전동 고카트</div>
-        <div class="proj-result">✦ 전장·기구·구동부 일괄 개발</div>
-        <p class="proj-desc">전동 구동 고카트 풀 설계. 스티어링 시스템, 구동부 외장 설계, 전장 레이아웃 구성. Fusion 360 기반 3D 설계 및 버전 관리.</p>
-      </div>
-      <div class="proj-card">
-        <div class="proj-num">PROJECT · APP-001 · 2026</div>
-        <div class="proj-title">AI 번역 앱 (영어↔스페인어)</div>
-        <div class="proj-result">✦ Google Play 배포 완료</div>
-        <p class="proj-desc">Flutter 기반 Android AI 번역 앱 개발. Android Studio 활용, Google Play Console을 통한 배포 및 운영.</p>
-      </div>
+<section id="software">
+  <div class="wrap">
+    <h2>자체 소프트웨어</h2>
+    <p class="sub">직접 기획하고 개발한 앱과 PC 프로그램입니다.</p>
+    <div class="grid two">
+      <article class="card"><img class="tall" src="img/15_app_trans.webp" width="720" height="1435" loading="lazy" alt="영어와 스페인어 번역 앱 화면"><div><span class="year">Android · Flutter</span><h3>AI 번역 앱</h3><p>영어↔스페인어 음성·텍스트 번역. Google Play 배포.</p></div></article>
+      <article class="card"><img class="dark" src="img/16_app_selah.webp" width="1200" height="497" loading="lazy" alt="여러 악기 트랙이 있는 셀라 편집 화면"><div><span class="year">Windows</span><h3>셀라 (Selah)</h3><p>찬양 사역용 MR 반주 편집기.</p></div></article>
     </div>
-    <div style="margin-top:1.5rem; text-align:center;">
-      <a class="btn-outline" href="https://github.com/handtech-kr/handtech-portfolio" target="_blank">전체 포트폴리오 보기 →</a>
-    </div>
+    <ul class="rows">
+      <li><span class="year">Windows</span><b>PolyDonky</b><p>HWP, HWPX, DOCX, HTML, Markdown 문서를 읽어 편집하는 문서 편집기</p></li>
+    </ul>
   </div>
 </section>
 
-<!-- CONTACT -->
 <section id="contact">
-  <div class="container">
-    <div class="section-label reveal">// Contact</div>
-    <h2 class="section-title reveal">프로젝트 문의</h2>
-    <div class="contact-box reveal">
-      <div class="contact-left">
-        <div class="contact-title">LET'S BUILD<br>TOGETHER</div>
-        <p class="contact-sub">
-          하드웨어·펌웨어·앱·기구 설계 의뢰,<br>
-          기술 협력 및 공동 개발 문의를 환영합니다.
-        </p>
-      </div>
-      <div class="contact-right">
-        <a class="contact-link" href="https://www.handtech.co.kr" target="_blank">
-          🌐 www.handtech.co.kr
-        </a>
-        <a class="contact-link" href="https://github.com/handtech-kr" target="_blank">
-          🐙 github.com/handtech-kr
-        </a>
-        <a class="contact-link" href="mailto:master@handtech.co.kr">
-          ✉️ master@handtech.co.kr
-        </a>
-        <a class="contact-link" href="#">
-          📞 031-433-3843
-        </a>
-        <a class="contact-link" href="#">
-          📍 경기도 시흥시 봉우순환로3번길 12-1
-        </a>
-      </div>
+  <div class="wrap contact">
+    <div>
+      <h2>프로젝트 문의</h2>
+      <p class="sub">회로, 펌웨어, 기구, 앱 개발 의뢰와 공동 개발 문의를 환영합니다. 필요한 기능, 수량, 희망 일정을 함께 알려주시면 검토가 빨라집니다.</p>
+      <a class="btn fill" href="mailto:master@handtech.co.kr?subject=%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%20%EB%AC%B8%EC%9D%98">이메일 보내기</a>
     </div>
+    <address>
+      <a href="mailto:master@handtech.co.kr">master@handtech.co.kr</a>
+      <a href="tel:031-433-3843">031-433-3843</a>
+      <a href="https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%8B%9C%ED%9D%A5%EC%8B%9C%20%EB%B4%89%EC%9A%B0%EC%88%9C%ED%99%98%EB%A1%9C3%EB%B2%88%EA%B8%B8%2012-1" target="_blank" rel="noopener">경기도 시흥시 봉우순환로3번길 12-1 (지도)</a>
+      <a href="https://github.com/handtech-kr" target="_blank" rel="noopener">github.com/handtech-kr</a>
+    </address>
   </div>
 </section>
+</main>
 
-<!-- FOOTER -->
-<footer>
-  <div class="footer-logo">핸텍(HANDTECH)</div>
-  <div class="footer-copy">© 2026 핸텍(HANDTECH) 대표: 노진문 · 경기도 시흥시 봉우순환로3번길 12-1 · 031-433-3843 · master@handtech.co.kr</div>
-</footer>
+<footer><div class="wrap">© 2026 핸텍(HANDTECH) · 대표: 노진문 · 경기도 시흥시 봉우순환로3번길 12-1 · 031-433-3843</div></footer>
 
 <script>
-  // Scroll reveal
-  const reveals = document.querySelectorAll('.reveal');
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((e, i) => {
-      if (e.isIntersecting) {
-        setTimeout(() => e.target.classList.add('visible'), i * 80);
-        observer.unobserve(e.target);
-      }
-    });
-  }, { threshold: 0.1 });
-  reveals.forEach(el => observer.observe(el));
-  document.documentElement.classList.add('reveal-ready');
-
-  // Nav active
-  window.addEventListener('scroll', () => {
-    const nav = document.querySelector('nav');
-    nav.style.borderBottomColor = window.scrollY > 50
-      ? 'rgba(0,212,255,0.2)' : 'rgba(0,212,255,0.15)';
-  });
+  const btn = document.querySelector('.menu'), nav = document.getElementById('nav');
+  const setMenu = open => { nav.classList.toggle('open', open); btn.setAttribute('aria-expanded', String(open)); };
+  btn.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+  nav.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 </script>
 </body>
 </html>
